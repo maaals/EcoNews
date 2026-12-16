@@ -11,7 +11,7 @@ Cada madrugada, GitHub ejecuta estos pasos:
 1. **Recoge** los titulares económicos del último día. La mayoría vienen de [GDELT](https://www.gdeltproject.org/), una base de datos abierta de noticias; el resto, de 28 feeds de organismos oficiales y medios con licencia abierta.
 2. **Filtra**: un modelo barato (Haiku) puntúa cada titular y traduce los importantes.
 3. **Agrupa** los titulares que hablan del mismo hecho y elige unas 30 noticias de todas las regiones.
-4. **Redacta** cada noticia (Sonnet): hechos, por qué importa, cómo puede notarse en casa y palabras difíciles.
+4. **Redacta** cada noticia (Sonnet): hechos, por qué importa, cómo puede notarse en casa, palabras difíciles y, si hay base, sectores que podrían salir ganando o perdiendo. Son escenarios, nunca recomendaciones de compra o venta.
 5. **Comprueba** sin IA que las cifras estén en las fuentes, que no se copien frases y que no haya consejos de inversión. Lo que no pasa se corrige o se quita.
 6. **Cifra y publica**. Si algo falla, se queda la edición anterior y la app lo avisa.
 
@@ -34,6 +34,10 @@ Ninguna clave debe escribirse en un archivo del proyecto.
 ### Instalar en el iPhone
 
 Abre la dirección en Safari, pulsa **Compartir → Añadir a pantalla de inicio** y escribe la frase de acceso al abrir la app por primera vez.
+
+### Noticias guardadas
+
+Se quedan solo en cada dispositivo, con su nota. Desde «Guardadas» se puede hacer una copia en un archivo y recuperarla en otro móvil.
 
 ## Privacidad
 

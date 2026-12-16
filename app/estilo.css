@@ -28,7 +28,7 @@ button { cursor: pointer; }
 .titulo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 42rem; margin: 0 auto .5rem; }
 .titulo h1 { font-size: 1.5rem; }
 #dias { background: var(--papel); border: 1px solid var(--linea); border-radius: .5rem; padding: .4rem .5rem; min-height: 2.75rem; }
-.modos { display: grid; grid-template-columns: 1fr 1fr; max-width: 42rem; margin: auto; border: 1px solid var(--acento); border-radius: .6rem; overflow: hidden; }
+.modos { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 42rem; margin: auto; border: 1px solid var(--acento); border-radius: .6rem; overflow: hidden; }
 .modos button { border: 0; background: transparent; min-height: 2.75rem; }
 .modos button[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); font-weight: 600; }
 .modos button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
@@ -55,6 +55,18 @@ dl { margin: 0 0 .75rem; } dt { font-weight: 600; } dd { margin: 0 0 .5rem; }
 .fuentes li { padding: .5rem 0; } .fuentes li + li { border-top: 1px solid var(--linea); }
 .fuentes a { display: inline-block; font-weight: 600; padding: .2rem 0; }
 .original, .detalle { display: block; }
+.sector { border-left: 3px solid var(--ia-borde); padding-left: .75rem; margin: .6rem 0; }
+.vigila { border-top: 1px solid var(--linea); padding-top: .6rem; }
+.caja { background: var(--ia-fondo); border: 0; border-radius: .75rem; padding: .25rem 1rem; margin-bottom: 1.25rem; }
+.vigilar { list-style: none; margin: 0 0 .75rem; padding: 0; }
+.vigilar button { display: block; width: 100%; min-height: 2.75rem; padding: .6rem 0; border: 0; border-top: 1px solid var(--linea); background: none; text-align: left; }
+.vigilar span { display: block; color: var(--suave); }
+.guardar, .secundario { border: 1px solid var(--linea); border-radius: .6rem; background: transparent; color: var(--acento); min-height: 2.75rem; padding: .4rem 1rem; }
+.guardar[aria-pressed="true"] { border-color: var(--acento); font-weight: 600; }
+.secundario:disabled { opacity: .5; cursor: default; }
+.copias { display: flex; flex-wrap: wrap; gap: .6rem; }
+.nota-propia { display: block; font-weight: 600; margin: .5rem 0 .9rem; }
+.nota-propia textarea { display: block; width: 100%; margin-top: .35rem; padding: .6rem .75rem; font: inherit; font-weight: 400; color: inherit; background: var(--fondo); border: 1px solid var(--linea); border-radius: .5rem; resize: vertical; }
 .aviso { background: var(--aviso); color: var(--aviso-texto); border-radius: .5rem; padding: .7rem .9rem; }
 .principal, .acceso button { width: 100%; min-height: 3rem; border: 0; border-radius: .6rem; background: var(--acento); color: var(--sobre-acento); font-weight: 600; }
 footer { color: var(--suave); font-size: .9rem; border-top: 1px solid var(--linea); padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }

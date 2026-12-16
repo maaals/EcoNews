@@ -24,7 +24,10 @@ def responder(paso: str, datos: dict) -> dict:
                 "por_que_importa": "Texto de prueba: aquí irá la relación con el resto de la economía.",
                 "te_afecta": "Texto de prueba: aquí irá cómo podría notarlo una familia en España.",
                 "terminos": [{"termino": "tipos de interés", "explicacion": "Lo que cuesta pedir dinero prestado."}],
-                "enfoques": [], "temas": ["mercados"], "paises": ["ES"]}
+                "enfoques": [], "sectores": [
+                    {"sector": "banca", "direccion": "favorecido", "por_que": "Texto de prueba: aquí irá el mecanismo.",
+                     "que_puede_fallar": "Texto de prueba: aquí irá lo que podría torcerlo.", "confianza": "media"}]
+                if f[0]["n"] == 0 and len(f[0]["titular"]) % 4 == 0 else [], "temas": ["mercados"], "paises": ["ES"]}
     if paso == "portada":
         return {"texto": "Esta es una edición de prueba. Los enlaces y los titulares originales son reales, pero los "
                          "resúmenes son de relleno y no los ha escrito la IA.",

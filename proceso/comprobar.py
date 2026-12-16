@@ -9,7 +9,7 @@ CONSEJO = re.compile(
     r"\b(te |le |les |os )?(recomendamos|recomiendo|aconsejamos|aconsejo)\b"
     r"|\b(deber[ií]as|conviene|conviene que|es (un )?buen momento (de|para)|es hora de|aprovecha para)\s+"
     r"(\w+\s+)?(comprar|compres|vender|vendas|invertir|inviertas|contratar|contrates|ahorrar en)\b"
-    r"|\b(es|ser[ií]a) una buena inversi[oó]n\b|\b(compra|vende|invierte) (ya|ahora|acciones|bonos|oro|d[oó]lares)\b",
+    r"|\b(es|ser[ií]a) una buena inversi[oó]n\b|\b(oportunidad|ocasi[oó]n|momento) (de|para) (compra|comprar|venta|vender|inversi[oó]n|invertir)\b|\b(compra|vende|invierte) (ya|ahora|acciones|bonos|oro|d[oó]lares)\b",
     re.I)
 PALABRAS_SEGUIDAS = 9
 NUMEROS_LETRA = {
@@ -62,6 +62,12 @@ def _originales(entradas: list[dict]) -> list[str]:
     return [t for e in entradas for t in (e["titular"], e["entradilla"]) if t]
 
 
+def _sector_malo(s: dict, origen: str) -> bool:
+    texto = f"{s['por_que']}\n{s['que_puede_fallar']}"
+    return not (s["por_que"].strip() and s["que_puede_fallar"].strip()) \
+        or bool(cifras_inventadas(texto, origen)) or bool(CONSEJO.search(texto))
+
+
 def revisar(r: dict, entradas: list[dict]) -> list[str]:
     origen, problemas = _origen(entradas), []
     for campo in ("titular", "hechos", "por_que_importa", "te_afecta"):
@@ -72,6 +78,11 @@ def revisar(r: dict, entradas: list[dict]) -> list[str]:
     for x in r["enfoques"]:
         if cifras_inventadas(x["texto"], origen):
             problemas.append("En «enfoques» hay cifras que no están en las fuentes. Quítalas.")
+            break
+    for s in r["sectores"]:
+        if _sector_malo(s, origen):
+            problemas.append("En «sectores» hay cifras que no están en las fuentes o un consejo de inversión. Reescríbelo "
+                             "como un escenario, sin cifras nuevas.")
             break
     if any(copiado(r[c], o) for c in ("titular", "hechos") for o in _originales(entradas)):
         problemas.append("El texto copia una parte del original. Escríbelo con palabras distintas.")
@@ -95,5 +106,6 @@ def recortar(r: dict, entradas: list[dict]) -> dict:
         r[campo] = recortar_texto(r[campo], origen, originales)
     for campo in ("por_que_importa", "te_afecta"):
         r[campo] = recortar_texto(r[campo], origen)
+    r["sectores"] = [s for s in r["sectores"] if not _sector_malo(s, origen)]
     r["enfoques"] = [x for x in r["enfoques"] if not cifras_inventadas(x["texto"], origen)]
     return r

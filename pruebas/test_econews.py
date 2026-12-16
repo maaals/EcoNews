@@ -126,7 +126,7 @@ def test_detecta_copia_y_consejos():
 def respuesta(**k):
     return {"coherente": True, "usadas": [0], "titular": "Suben los tipos", "hechos": "El banco sube los tipos.",
             "por_que_importa": "Puede encarecer el crédito.", "te_afecta": "El efecto es pequeño.", "terminos": [],
-            "enfoques": [], "temas": ["tipos_de_interes"], "paises": ["us"]} | k
+            "enfoques": [], "sectores": [], "temas": ["tipos_de_interes"], "paises": ["us"]} | k
 
 
 def test_cifra_inventada_se_corrige_o_se_elimina():
@@ -137,14 +137,24 @@ def test_cifra_inventada_se_corrige_o_se_elimina():
         return respuesta(hechos="El banco sube los tipos. Lo hace un 9,9 %.")
 
     ia = IA({}, {}, 1, simular)
-    n = redactar.redactar_una(ia, {"region": "europa", "importancia": 50, "entradas": [entrada(1)]}, "2026-12-16", [])
+    n = redactar.redactar_una(ia, {"region": "europa", "importancia": 50, "entradas": [entrada(1)]}, "2026-12-16", [], [])
     assert pasos == ["redactar", "corregir"] and n["hechos"] == "El banco sube los tipos."
+
+
+def test_sectores_sin_consejos_y_con_confianza_limitada():
+    bueno = {"sector": "banca", "direccion": "favorecido", "por_que": "Podría cobrar más por los préstamos.",
+             "que_puede_fallar": "Que suban los impagos.", "confianza": "alta"}
+    malos = [bueno | {"sector": "salud", "por_que": "Es una oportunidad de compra."},
+             bueno | {"sector": "defensa", "por_que": "Podría crecer un 77 %."}]
+    ia = IA({}, {}, 1, lambda p, d: respuesta(sectores=[bueno, *malos]))
+    n = redactar.redactar_una(ia, {"region": "europa", "importancia": 50, "entradas": [entrada(1)]}, "2026-12-16", [], [])
+    assert n["interpretacion"]["sectores"] == [bueno | {"confianza": "baja"}]
 
 
 def test_el_programa_cuenta_los_medios_y_no_la_ia():
     es = [entrada(1, medio="A", region="europa"), entrada(2, medio="A", region="europa"), entrada(3, medio="B", region="asia")]
     ia = IA({}, {}, 1, lambda p, d: respuesta(usadas=[0, 1, 2, 99]))
-    n = redactar.redactar_una(ia, {"region": "europa", "importancia": 50, "entradas": es}, "2026-12-16", [])
+    n = redactar.redactar_una(ia, {"region": "europa", "importancia": 50, "entradas": es}, "2026-12-16", [], [])
     assert n["cobertura"] == {"medios": 2, "regiones": 2} and n["paises"] == ["US"] and not n["solo_titular"]
 
 
@@ -264,7 +274,7 @@ def test_configuracion_coherente():
     assert len({f["id"] for f in fuentes}) == len(fuentes)
     assert all(f["region"] in regiones and f["url"].startswith("https://") for f in fuentes)
     js = (RAIZ / "app" / "app.js").read_text("utf-8")
-    for clave, nombre in (etiquetas["temas"] | etiquetas["regiones"]).items():
+    for clave, nombre in (etiquetas["temas"] | etiquetas["sectores"] | etiquetas["regiones"]).items():
         assert re.search(rf'\b{clave}: "{re.escape(nombre)}"', js), f"falta {clave} en app.js"
 
 

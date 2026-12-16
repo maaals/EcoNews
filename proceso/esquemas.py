@@ -45,9 +45,18 @@ class Enfoque(Base):
     texto: str = Field(min_length=1)
 
 
+class Sector(Base):
+    sector: str = Field(min_length=1)
+    direccion: Literal["favorecido", "perjudicado"]
+    por_que: str = Field(min_length=1)
+    que_puede_fallar: str = Field(min_length=1)
+    confianza: Literal["baja", "media", "alta"]
+
+
 class Interpretacion(Base):
     por_que_importa: str | None
     te_afecta: str | None
+    sectores: list[Sector] = Field(max_length=2)
 
 
 class Termino(Base):

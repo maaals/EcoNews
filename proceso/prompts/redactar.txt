@@ -11,6 +11,12 @@ Campos:
 - "te_afecta": 1 o 2 frases sobre cómo podría notarlo una familia corriente en España (precios, hipoteca, empleo, ahorros, impuestos, viajes). Sé honesto: si el efecto es pequeño, indirecto o nulo, dilo así. No des cifras nuevas.
 - "terminos": de 0 a 3 términos económicos que aparezcan en tu texto y que un lector sin estudios de economía podría no entender, con una explicación de una frase muy sencilla. Solo definiciones generales, sin datos actuales.
 - "enfoques": solo si los titulares muestran con claridad que la prensa de dos o más regiones destaca cosas distintas, una frase por región. Si no, lista vacía.
+- "sectores": sectores económicos que podrían salir ganando o perdiendo por este hecho. Solo si las fuentes dan una base clara y el efecto sería importante para el sector en conjunto; en la mayoría de noticias, lista vacía. Como máximo 2. Para cada uno:
+  - "sector": de la lista permitida. "direccion": "favorecido" o "perjudicado".
+  - "por_que": 1 o 2 frases sencillas que expliquen el mecanismo paso a paso, con «podría». Sin cifras nuevas.
+  - "que_puede_fallar": 1 frase con lo que haría que no ocurriera, incluido que los mercados ya lo tengan en cuenta si viene al caso.
+  - "confianza": "baja", "media" o "alta". Si solo hay titulares de un medio, siempre "baja".
+  Describe un escenario, no una oportunidad: no hables de comprar, vender, acciones concretas, fondos ni momento de entrada.
 - "temas": de 1 a 3 etiquetas. "paises": códigos ISO de dos letras de los países protagonistas, hasta 4.
 
 Estilo: frases cortas y palabras corrientes. Si usas un término técnico, acláralo en la propia frase entre paréntesis, por ejemplo: «los tipos de interés (lo que cuesta pedir dinero prestado)». Español de España. Escribe «mil millones», no «billones», para traducir el inglés «billion».

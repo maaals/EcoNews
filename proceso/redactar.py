@@ -30,12 +30,16 @@ ESQ_AGRUPAR = _objeto(grupos=_lista(_objeto(
 ESQ_PORTADA = _objeto(texto=TEXTO, cinco_minutos=_lista(TEXTO))
 
 
-def esquema_noticia(temas: list[str]) -> dict:
+def esquema_noticia(temas: list[str], sectores: list[str]) -> dict:
     return _objeto(
         coherente={"type": "boolean"}, usadas=_lista(ENTERO), titular=TEXTO, hechos=TEXTO,
         por_que_importa=TEXTO, te_afecta=TEXTO,
         terminos=_lista(_objeto(termino=TEXTO, explicacion=TEXTO)),
         enfoques=_lista(_objeto(region={"type": "string", "enum": REGIONES}, texto=TEXTO)),
+        sectores=_lista(_objeto(
+            sector={"type": "string", "enum": sectores},
+            direccion={"type": "string", "enum": ["favorecido", "perjudicado"]}, por_que=TEXTO, que_puede_fallar=TEXTO,
+            confianza={"type": "string", "enum": ["baja", "media", "alta"]})),
         temas=_lista({"type": "string", "enum": temas}), paises=_lista(TEXTO))
 
 
@@ -103,13 +107,13 @@ def agrupar(ia: IA, candidatas: list[dict], ayer: list[str], maximo: int) -> lis
     return grupos[:maximo]
 
 
-def redactar_una(ia: IA, grupo: dict, fecha: str, temas: list[str]) -> dict | None:
+def redactar_una(ia: IA, grupo: dict, fecha: str, temas: list[str], sectores: list[str]) -> dict | None:
     """Redacta una noticia y la revisa. Si falla un control, se pide una corrección; si persiste, se recorta."""
     entradas = grupo["entradas"]
     datos = {"fuentes": [{"n": i, "medio": e["medio"], "region": e["region"], "idioma": e["idioma"],
                           "titular": e["titular"], "traduccion": e["es"], "entradilla": e["entradilla"]}
                          for i, e in enumerate(entradas)]}
-    sistema, esquema = _sistema("redactar"), esquema_noticia(temas)
+    sistema, esquema = _sistema("redactar"), esquema_noticia(temas, sectores)
     r = ia.pedir("redactar", "redactar", sistema, datos, esquema, 6000)
     usadas = [entradas[n] for n in dict.fromkeys(r["usadas"]) if 0 <= n < len(entradas)] or entradas[:1]
     problemas = comprobar.revisar(r, usadas)
@@ -131,6 +135,8 @@ def montar(r: dict, grupo: dict, usadas: list[dict], fecha: str) -> dict:
     """Une el texto de la IA con los datos que pone el programa: enlaces, fechas y recuentos."""
     solo_titular = len({e["medio"] for e in usadas}) == 1 and not any(e["entradilla"] for e in usadas)
     regiones = {e["region"] for e in usadas}
+    # La confianza la limita el programa: con un solo medio no puede pasar de baja.
+    sectores = [s | {"confianza": "baja"} if len({e["medio"] for e in usadas}) == 1 else s for s in r["sectores"]]
     paises = [p.upper() for p in r["paises"] if len(p) == 2 and p.isalpha()]
     return {
         "id": f"{fecha.replace('-', '')}-{huella(usadas[0]['url'], 8)}",
@@ -145,16 +151,18 @@ def montar(r: dict, grupo: dict, usadas: list[dict], fecha: str) -> dict:
         if len(regiones) > 1 else [],
         "temas": list(dict.fromkeys(r["temas"]))[:3], "paises": list(dict.fromkeys(paises))[:4],
         "interpretacion": {"por_que_importa": r["por_que_importa"].strip() or None,
-                           "te_afecta": r["te_afecta"].strip() or None},
+                           "te_afecta": r["te_afecta"].strip() or None,
+                           "sectores": list({s["sector"]: s for s in reversed(sectores)}.values())[::-1][:2]},
         "terminos": [t for t in r["terminos"] if t["termino"].strip() and t["explicacion"].strip()][:3],
     }
 
 
-def redactar(ia: IA, grupos: list[dict], fecha: str, temas: list[str]) -> tuple[list[dict], int]:
+def redactar(ia: IA, grupos: list[dict], fecha: str, temas: list[str],
+             sectores: list[str]) -> tuple[list[dict], int]:
     """Devuelve las noticias y cuántas no se pudieron redactar."""
     def tarea(g):
         try:
-            return redactar_una(ia, g, fecha, temas)
+            return redactar_una(ia, g, fecha, temas, sectores)
         except Exception as e:
             print(f"  noticia sin redactar: {type(e).__name__}")
             return None

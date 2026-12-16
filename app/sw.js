@@ -1,7 +1,7 @@
 // Guarda la app y las últimas ediciones (cifradas) para leer sin conexión.
 const APP = "econews-app-__VERSION__";
 const DATOS = "econews-datos";
-const ARCHIVOS = ["./", "index.html", "estilo.css", "app.js", "cifrado.js", "manifest.webmanifest", "iconos/icono-180.png", "iconos/icono-192.png"];
+const ARCHIVOS = ["./", "index.html", "estilo.css", "app.js", "cifrado.js", "guardadas.js", "manifest.webmanifest", "iconos/icono-180.png", "iconos/icono-192.png"];
 const MAX_EDICIONES = 7;
 
 self.addEventListener("install", (e) => {

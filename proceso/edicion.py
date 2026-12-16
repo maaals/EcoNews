@@ -60,7 +60,8 @@ def generar(ahora: datetime, almacen: Almacen, ia: IA, prueba: bool, entradas=No
     if not candidatas:
         raise SinEdicion("ningún titular superó el filtro")
     grupos = r.agrupar(ia, candidatas, ayer, aj["edicion"]["max_noticias"])
-    noticias, perdidas = r.redactar(ia, grupos, fecha.isoformat(), list(etiquetas["temas"]))
+    noticias, perdidas = r.redactar(ia, grupos, fecha.isoformat(), list(etiquetas["temas"]),
+                                     list(etiquetas["sectores"]))
     if len(noticias) < aj["edicion"]["min_noticias"]:
         raise SinEdicion(f"solo se pudieron redactar {len(noticias)} noticias")
     completa = perdidas <= len(grupos) * 0.2

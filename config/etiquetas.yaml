@@ -22,6 +22,26 @@ temas:
   geopolitica: Geopolítica
   regulacion: Leyes y regulación
   clima: Clima
+sectores:
+  banca: Banca
+  seguros: Seguros
+  energia_fosil: Petróleo y gas
+  renovables: Energías renovables
+  electricas: Eléctricas
+  tecnologia: Tecnología
+  semiconductores: Chips
+  telecomunicaciones: Telecomunicaciones
+  automocion: Automóvil
+  defensa: Defensa
+  aerolineas_y_turismo: Aerolíneas y turismo
+  transporte: Transporte y logística
+  construccion: Construcción
+  inmobiliario: Inmobiliario
+  salud: Salud y farmacia
+  alimentacion: Alimentación y agricultura
+  consumo: Consumo y comercio
+  mineria: Minería y metales
+  industria: Industria
 regiones:
   global: Mundo
   europa: Europa

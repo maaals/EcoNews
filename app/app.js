@@ -1,4 +1,5 @@
 import { derivar, descifrar, leerClave, guardarClave, borrarClave } from "./cifrado.js";
+import * as guardadas from "./guardadas.js";
 
 const REGIONES = {
   global: "Mundo", europa: "Europa", norteamerica: "Norteamérica", latinoamerica: "Latinoamérica",
@@ -11,6 +12,27 @@ const TEMAS = {
   vivienda: "Vivienda", banca: "Banca y finanzas", tecnologia: "Tecnología", empresas: "Empresas",
   industria: "Industria y transporte", agricultura: "Agricultura y alimentos", turismo: "Turismo",
   criptoactivos: "Criptoactivos", geopolitica: "Geopolítica", regulacion: "Leyes y regulación", clima: "Clima",
+};
+const SECTORES = {
+  banca: "Banca",
+  seguros: "Seguros",
+  energia_fosil: "Petróleo y gas",
+  renovables: "Energías renovables",
+  electricas: "Eléctricas",
+  tecnologia: "Tecnología",
+  semiconductores: "Chips",
+  telecomunicaciones: "Telecomunicaciones",
+  automocion: "Automóvil",
+  defensa: "Defensa",
+  aerolineas_y_turismo: "Aerolíneas y turismo",
+  transporte: "Transporte y logística",
+  construccion: "Construcción",
+  inmobiliario: "Inmobiliario",
+  salud: "Salud y farmacia",
+  alimentacion: "Alimentación y agricultura",
+  consumo: "Consumo y comercio",
+  mineria: "Minería y metales",
+  industria: "Industria",
 };
 const $ = (id) => document.getElementById(id);
 const estado = { indice: null, clave: null, edicion: null, modo: "cinco", sinConexion: false };
@@ -67,7 +89,42 @@ function fuente(f) {
     f.nota ? crear("span", "detalle", f.nota) : null);
 }
 
-function noticia(n, nivel) {
+function botonGuardar(n, fecha) {
+  const b = crear("button", "guardar");
+  const poner = (si) => { b.textContent = si ? "★ Guardada" : "☆ Guardar"; b.setAttribute("aria-pressed", si); b.setAttribute("aria-label", `${si ? "Quitar de guardadas" : "Guardar"}: ${n.titular}`); };
+  poner(Boolean(guardadas.leer()[n.id]));
+  b.onclick = () => {
+    const g = guardadas.leer()[n.id];
+    if (g?.nota && !confirm("También se borrará tu nota. ¿Quitar esta noticia de guardadas?")) return;
+    try { poner(guardadas.alternar(n, fecha)); } catch { b.textContent = "No se ha podido guardar"; return; }
+    if (estado.modo === "guardadas") pintar();
+  };
+  return b;
+}
+
+const GANA = { favorecido: "podría salir ganando", perjudicado: "podría salir perdiendo" };
+
+function sector(s) {
+  return crear("div", `sector ${s.direccion === "favorecido" ? "sube" : "baja"}`,
+    crear("p", "", crear("strong", "", `${SECTORES[s.sector] ?? s.sector}: ${GANA[s.direccion] ?? ""}. `), s.por_que),
+    crear("p", "", crear("strong", "", "Qué puede fallar. "), s.que_puede_fallar),
+    crear("p", "detalle", `Confianza ${s.confianza}`));
+}
+
+function sectoresDelDia(e) {
+  const filas = e.noticias.flatMap((n) => (n.interpretacion.sectores ?? []).map((s) => [n, s]));
+  if (!filas.length) return null;
+  const ul = crear("ul", "vigilar");
+  for (const [n, s] of filas) {
+    const b = crear("button", "", crear("strong", "", `${SECTORES[s.sector] ?? s.sector} ${GANA[s.direccion]}`), crear("span", "", n.titular));
+    b.onclick = () => { if (!$(n.id)) cambiarModo("completo"); $(n.id).scrollIntoView(); };
+    ul.append(crear("li", "", b));
+  }
+  return crear("details", "caja", crear("summary", "", `Sectores a vigilar hoy (${filas.length})`),
+    crear("p", "detalle", "Escenarios de la IA a partir de titulares. No son recomendaciones de inversión: los precios pueden recogerlo ya o moverse al revés."), ul);
+}
+
+function noticia(n, nivel, fecha) {
   const a = crear("article", "noticia");
   a.id = n.id;
   a.append(crear("p", "temas", [REGIONES[n.region], ...n.temas.map((t) => TEMAS[t] ?? t)].join(" · ")));
@@ -76,11 +133,13 @@ function noticia(n, nivel) {
   if (n.solo_titular) a.append(crear("p", "aviso-menor", "Solo disponemos del titular de un medio: el resumen es muy limitado."));
 
   const i = n.interpretacion;
-  if (i.por_que_importa || i.te_afecta || n.enfoques.length) {
+  const sectores = i.sectores ?? []; // las primeras ediciones no los tenían
+  if (i.por_que_importa || i.te_afecta || n.enfoques.length || sectores.length) {
     const caja = crear("section", "interpretacion", crear("p", "etiqueta", "Interpretación de la IA"));
     if (i.por_que_importa) caja.append(crear("p", "", crear("strong", "", "Por qué importa. "), i.por_que_importa));
     if (i.te_afecta) caja.append(crear("p", "", crear("strong", "", "¿Y a mí qué? "), i.te_afecta));
     for (const e of n.enfoques) caja.append(crear("p", "", crear("strong", "", `Cómo lo cuentan en ${REGIONES[e.region]}. `), e.texto));
+    if (sectores.length) caja.append(crear("p", "vigila", crear("strong", "", "Sectores a vigilar")), ...sectores.map(sector));
     a.append(caja);
   }
   if (n.terminos.length) {
@@ -90,8 +149,58 @@ function noticia(n, nivel) {
   }
   const { medios, regiones } = n.cobertura;
   const texto = medios === 1 ? `Fuente: ${n.fuentes[0].medio}` : `Lo cuentan ${medios} medios${regiones > 1 ? ` de ${regiones} regiones` : ""}`;
-  a.append(crear("details", "", crear("summary", "", texto), crear("ul", "fuentes", ...n.fuentes.map(fuente))));
+  a.append(crear("details", "", crear("summary", "", texto), crear("ul", "fuentes", ...n.fuentes.map(fuente))), botonGuardar(n, fecha));
   return a;
+}
+
+async function exportar() {
+  const archivo = new File([guardadas.exportar()], `econews-guardadas-${hoyMadrid()}.json`, { type: "application/json" });
+  if (navigator.canShare?.({ files: [archivo] })) {
+    try { return await navigator.share({ files: [archivo] }); } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = crear("a");
+  a.href = URL.createObjectURL(archivo);
+  a.download = archivo.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+}
+
+function pintarGuardadas(mensaje) {
+  const todas = guardadas.lista();
+  const piezas = [crear("h2", "region", "Guardadas")];
+  if (mensaje) piezas.push(crear("p", "aviso", mensaje));
+  if (!todas.length) piezas.push(crear("p", "", "Aún no has guardado ninguna noticia. Toca «☆ Guardar» al final de cualquiera y aparecerá aquí."));
+  for (const g of todas) {
+    const art = noticia(g.noticia, "h3", g.fecha);
+    art.prepend(crear("p", "temas", `Del ${fechaLarga(g.fecha)}`));
+    const nota = crear("textarea");
+    nota.value = g.nota;
+    nota.rows = 2;
+    nota.placeholder = "Escribe por qué la guardas…";
+    nota.oninput = () => guardadas.anotar(g.noticia.id, nota.value);
+    art.lastElementChild.before(crear("label", "nota-propia", "Tu nota", nota));
+    piezas.push(art);
+  }
+  const archivo = crear("input", "oculto");
+  archivo.type = "file";
+  archivo.accept = ".json,application/json";
+  archivo.onchange = async () => {
+    let texto;
+    try {
+      const n = guardadas.importar(await archivo.files[0].text());
+      texto = n === 1 ? "Se ha añadido 1 noticia." : `Se han añadido ${n} noticias.`;
+    } catch { texto = "Ese archivo no es una copia válida de EcoNews."; }
+    pintarGuardadas(texto);
+    scrollTo(0, 0);
+  };
+  const bExportar = crear("button", "secundario", "Guardar una copia");
+  bExportar.onclick = exportar;
+  bExportar.disabled = !todas.length;
+  const bImportar = crear("button", "secundario", "Recuperar una copia");
+  bImportar.onclick = () => archivo.click();
+  piezas.push(crear("p", "detalle", "Las guardadas están solo en este dispositivo. Haz una copia de vez en cuando, o para pasarlas a otro móvil."),
+    crear("div", "copias", bExportar, bImportar, archivo));
+  $("contenido").replaceChildren(...piezas);
 }
 
 function pintar() {
@@ -99,7 +208,12 @@ function pintar() {
   const contenido = $("contenido");
   const cinco = modo === "cinco";
   $("modo-cinco").setAttribute("aria-pressed", cinco);
-  $("modo-completo").setAttribute("aria-pressed", !cinco);
+  $("modo-completo").setAttribute("aria-pressed", modo === "completo");
+  $("modo-guardadas").setAttribute("aria-pressed", modo === "guardadas");
+  if (modo === "guardadas") {
+    $("regiones").hidden = true;
+    return pintarGuardadas();
+  }
   const piezas = [crear("h2", "fecha", fechaLarga(e.fecha))];
 
   const avisos = [...e.avisos];
@@ -109,13 +223,13 @@ function pintar() {
   if (estado.sinConexion) avisos.unshift("Sin conexión: estás leyendo la copia guardada en el móvil.");
   for (const t of avisos) piezas.push(crear("p", "aviso", t));
 
-  piezas.push(crear("section", "portada", crear("p", "", e.portada.texto)));
+  piezas.push(crear("section", "portada", crear("p", "", e.portada.texto)), sectoresDelDia(e));
   const regiones = $("regiones");
   regiones.replaceChildren();
   regiones.hidden = cinco;
   if (cinco) {
     const porId = new Map(e.noticias.map((n) => [n.id, n]));
-    for (const id of e.cinco_minutos) piezas.push(noticia(porId.get(id), "h3"));
+    for (const id of e.cinco_minutos) piezas.push(noticia(porId.get(id), "h3", e.fecha));
     const mas = crear("button", "principal", `Ver la edición completa (${e.noticias.length} noticias)`);
     mas.onclick = () => cambiarModo("completo");
     piezas.push(mas);
@@ -128,10 +242,10 @@ function pintar() {
       const b = crear("button", "", nombre);
       b.onclick = () => titulo.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       regiones.append(b);
-      piezas.push(titulo, ...suyas.map((n) => noticia(n, "h3")));
+      piezas.push(titulo, ...suyas.map((n) => noticia(n, "h3", e.fecha)));
     }
   }
-  contenido.replaceChildren(...piezas);
+  contenido.replaceChildren(...piezas.filter(Boolean));
   const c = e.coste;
   $("datos-edicion").textContent = `Se leyeron ${e.titulares_leidos.toLocaleString("es-ES")} titulares de ${e.medios_leidos} medios. `
     + (e.prueba ? "Edición de prueba, sin coste." : `Coste de hoy: ${decimal(c.usd)} $. Media de ${c.dias_medidos} día${c.dias_medidos === 1 ? "" : "s"}: ${decimal(c.media_diaria)} $, unos ${Math.round(c.estimacion_mes)} $ al mes.`);
@@ -139,7 +253,7 @@ function pintar() {
 
 function cambiarModo(modo) {
   estado.modo = modo;
-  try { localStorage.setItem("modo", modo); } catch { /* sin almacenamiento, no se recuerda */ }
+  try { if (modo !== "guardadas") localStorage.setItem("modo", modo); } catch { /* sin almacenamiento, no se recuerda */ }
   pintar();
   scrollTo(0, 0);
 }
@@ -207,9 +321,11 @@ $("formulario").addEventListener("submit", async (ev) => {
 $("ver").addEventListener("change", (e) => { $("frase").type = e.target.checked ? "text" : "password"; });
 $("modo-cinco").onclick = () => cambiarModo("cinco");
 $("modo-completo").onclick = () => cambiarModo("completo");
+$("modo-guardadas").onclick = () => cambiarModo("guardadas");
 $("dias").addEventListener("change", async (e) => {
   const anterior = estado.edicion.fecha;
   estado.sinConexion = false;
+  if (estado.modo === "guardadas") estado.modo = "completo";
   try { await entrar(e.target.value); scrollTo(0, 0); } catch {
     e.target.value = anterior;
     $("contenido").prepend(crear("p", "aviso", "No se ha podido abrir ese día. Puede que necesites conexión."));
