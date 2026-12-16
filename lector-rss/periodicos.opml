@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+<head><title>Prensa económica del mundo</title></head>
+<body>
+  <outline text="Europa" title="Europa">
+    <outline type="rss" text="Financial Times · Economía mundial" title="Financial Times · Economía mundial" xmlUrl="https://www.ft.com/global-economy?format=rss"/>
+    <outline type="rss" text="Financial Times · Mercados" title="Financial Times · Mercados" xmlUrl="https://www.ft.com/markets?format=rss"/>
+    <outline type="rss" text="Financial Times · Empresas" title="Financial Times · Empresas" xmlUrl="https://www.ft.com/companies?format=rss"/>
+    <outline type="rss" text="The Economist · Economía" title="The Economist · Economía" xmlUrl="https://www.economist.com/finance-and-economics/rss.xml"/>
+    <outline type="rss" text="The Economist · Empresas" title="The Economist · Empresas" xmlUrl="https://www.economist.com/business/rss.xml"/>
+    <outline type="rss" text="Handelsblatt · Finanzas" title="Handelsblatt · Finanzas" xmlUrl="https://www.handelsblatt.com/contentexport/feed/finanzen"/>
+    <outline type="rss" text="Handelsblatt · Economía" title="Handelsblatt · Economía" xmlUrl="https://www.handelsblatt.com/contentexport/feed/wirtschaft"/>
+    <outline type="rss" text="Les Echos · Economía" title="Les Echos · Economía" xmlUrl="https://services.lesechos.fr/rss/les-echos-economie.xml"/>
+    <outline type="rss" text="Les Echos · Mercados" title="Les Echos · Mercados" xmlUrl="https://services.lesechos.fr/rss/les-echos-finance-marches.xml"/>
+    <outline type="rss" text="Les Echos · Mundo" title="Les Echos · Mundo" xmlUrl="https://services.lesechos.fr/rss/les-echos-monde.xml"/>
+    <outline type="rss" text="Expansión · Economía" title="Expansión · Economía" xmlUrl="https://e00-expansion.uecdn.es/rss/economia.xml"/>
+    <outline type="rss" text="Expansión · Mercados" title="Expansión · Mercados" xmlUrl="https://e00-expansion.uecdn.es/rss/mercados.xml"/>
+    <outline type="rss" text="Il Sole 24 Ore · Economía" title="Il Sole 24 Ore · Economía" xmlUrl="https://www.ilsole24ore.com/rss/economia.xml"/>
+    <outline type="rss" text="Il Sole 24 Ore · Finanzas" title="Il Sole 24 Ore · Finanzas" xmlUrl="https://www.ilsole24ore.com/rss/finanza.xml"/>
+    <outline type="rss" text="Il Sole 24 Ore · Mundo" title="Il Sole 24 Ore · Mundo" xmlUrl="https://www.ilsole24ore.com/rss/mondo.xml"/>
+  </outline>
+  <outline text="Norteamérica" title="Norteamérica">
+    <outline type="rss" text="Wall Street Journal · Mercados" title="Wall Street Journal · Mercados" xmlUrl="https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"/>
+    <outline type="rss" text="Wall Street Journal · Empresas" title="Wall Street Journal · Empresas" xmlUrl="https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness"/>
+    <outline type="rss" text="Wall Street Journal · Economía" title="Wall Street Journal · Economía" xmlUrl="https://feeds.content.dowjones.io/public/rss/socialeconomyfeed"/>
+    <outline type="rss" text="Bloomberg · Mercados" title="Bloomberg · Mercados" xmlUrl="https://feeds.bloomberg.com/markets/news.rss"/>
+    <outline type="rss" text="Bloomberg · Economía" title="Bloomberg · Economía" xmlUrl="https://feeds.bloomberg.com/economics/news.rss"/>
+    <outline type="rss" text="New York Times" title="New York Times" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"/>
+    <outline type="rss" text="The Globe and Mail" title="The Globe and Mail" xmlUrl="https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/"/>
+  </outline>
+  <outline text="Latinoamérica" title="Latinoamérica">
+    <outline type="rss" text="Valor Econômico · Finanzas" title="Valor Econômico · Finanzas" xmlUrl="https://pox.globo.com/rss/valor/financas/"/>
+    <outline type="rss" text="Valor Econômico · Brasil" title="Valor Econômico · Brasil" xmlUrl="https://pox.globo.com/rss/valor/brasil/"/>
+    <outline type="rss" text="El Economista" title="El Economista" xmlUrl="https://www.eleconomista.com.mx/rss/ultimas-noticias"/>
+    <outline type="rss" text="Diario Financiero" title="Diario Financiero" xmlUrl="https://www.df.cl/noticias/site/list/port/rss.xml"/>
+    <outline type="rss" text="La Nación" title="La Nación" xmlUrl="https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/economia/?outputType=xml"/>
+    <outline type="rss" text="La República" title="La República" xmlUrl="https://www.larepublica.co/rss/economia"/>
+  </outline>
+  <outline text="Asia y Oriente Medio" title="Asia y Oriente Medio">
+    <outline type="rss" text="Nikkei Asia" title="Nikkei Asia" xmlUrl="https://asia.nikkei.com/rss/feed/nar"/>
+    <outline type="rss" text="South China Morning Post · Economía" title="South China Morning Post · Economía" xmlUrl="https://www.scmp.com/rss/318421/feed"/>
+    <outline type="rss" text="South China Morning Post · Empresas" title="South China Morning Post · Empresas" xmlUrl="https://www.scmp.com/rss/92/feed"/>
+    <outline type="rss" text="The Economic Times · Economía" title="The Economic Times · Economía" xmlUrl="https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms"/>
+    <outline type="rss" text="The Economic Times · Mercados" title="The Economic Times · Mercados" xmlUrl="https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"/>
+    <outline type="rss" text="The Business Times · Portada" title="The Business Times · Portada" xmlUrl="https://www.businesstimes.com.sg/rss/top-stories"/>
+    <outline type="rss" text="The Business Times · Economía" title="The Business Times · Economía" xmlUrl="https://www.businesstimes.com.sg/rss/economy-policy"/>
+    <outline type="rss" text="The Business Times · Internacional" title="The Business Times · Internacional" xmlUrl="https://www.businesstimes.com.sg/rss/international"/>
+    <outline type="rss" text="The National" title="The National" xmlUrl="https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/?outputType=xml"/>
+  </outline>
+  <outline text="África" title="África">
+    <outline type="rss" text="Business Day (Sudáfrica)" title="Business Day (Sudáfrica)" xmlUrl="https://www.businessday.co.za/arc/outboundfeeds/rss/?outputType=xml"/>
+    <outline type="rss" text="Business Daily Africa" title="Business Daily Africa" xmlUrl="https://www.businessdailyafrica.com/bd/rss.xml"/>
+    <outline type="rss" text="The Africa Report" title="The Africa Report" xmlUrl="https://www.theafricareport.com/feed/"/>
+    <outline type="rss" text="BusinessDay (Nigeria)" title="BusinessDay (Nigeria)" xmlUrl="https://businessday.ng/feed/"/>
+  </outline>
+  <outline text="Oceanía" title="Oceanía">
+    <outline type="rss" text="Australian Financial Review · Portada" title="Australian Financial Review · Portada" xmlUrl="https://www.afr.com/rss/feed.xml"/>
+    <outline type="rss" text="Australian Financial Review · Mercados" title="Australian Financial Review · Mercados" xmlUrl="https://www.afr.com/rss/markets.xml"/>
+    <outline type="rss" text="Sydney Morning Herald" title="Sydney Morning Herald" xmlUrl="https://www.smh.com.au/rss/business.xml"/>
+    <outline type="rss" text="NZ Herald" title="NZ Herald" xmlUrl="https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/business/?outputType=xml"/>
+  </outline>
+</body>
+</opml>

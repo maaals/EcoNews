@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="EcoNews">
+<title>EcoNews</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<noscript>EcoNews necesita JavaScript para abrir la edición.</noscript>
+
+<main id="acceso" class="acceso" hidden>
+  <h1>EcoNews</h1>
+  <p>La economía del mundo, explicada en español.</p>
+  <form id="formulario">
+    <label for="frase">Frase de acceso</label>
+    <input id="frase" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <label class="ver"><input id="ver" type="checkbox"> Mostrar la frase</label>
+    <button type="submit" id="entrar">Entrar</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+  <p class="nota">Solo hay que escribirla una vez en este dispositivo.</p>
+</main>
+
+<div id="app" hidden>
+  <header class="cabecera">
+    <div class="titulo">
+      <h1>EcoNews</h1>
+      <label class="dia"><span class="oculto">Edición del día</span><select id="dias"></select></label>
+    </div>
+    <div class="modos" role="group" aria-label="Cuánto quieres leer">
+      <button id="modo-cinco" aria-pressed="true">5 minutos</button>
+      <button id="modo-completo" aria-pressed="false">Completo</button>
+    </div>
+    <nav id="regiones" class="regiones" aria-label="Regiones" hidden></nav>
+  </header>
+  <main id="contenido" tabindex="-1"></main>
+  <footer>
+    <p><strong>Esto no es asesoramiento financiero.</strong> Los textos los escribe una inteligencia artificial a partir de titulares y entradillas, y puede equivocarse. Comprueba lo importante en la fuente original.</p>
+    <p>Resumen y traducción hechos con IA. Parte de los titulares procede de <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">The GDELT Project</a>.</p>
+    <p id="datos-edicion"></p>
+    <button id="salir" class="discreto">Olvidar la frase en este dispositivo</button>
+  </footer>
+</div>
+<p id="cargando" class="cargando" role="status">Abriendo la edición…</p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

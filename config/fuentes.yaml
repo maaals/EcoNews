@@ -1,0 +1,31 @@
+# Fuentes abiertas que se leen directamente por RSS. Condiciones en docs/fuentes-compatibles.md
+# uso: abierta = también valdría en una app pública; privada = solo uso personal.
+# solo_titular: no se usa la descripción. excluir_*: descarta contenido de terceros.
+- {id: eldiario, medio: elDiario.es, region: europa, idioma: es, uso: abierta, licencia: CC BY-NC, url: "https://www.eldiario.es/rss/economia/", excluir_autor: "EFE|Europa Press|Agencia|Reuters|Guardian", excluir_url: "/theguardian/"}
+- {id: bce, medio: BCE, region: europa, idioma: en, uso: abierta, licencia: Citando la fuente, url: "https://www.ecb.europa.eu/rss/press.html", solo_titular: true, incluir_url: "/press/pr/", oficial: true}
+- {id: bce-datos, medio: BCE, region: europa, idioma: en, uso: abierta, licencia: Citando la fuente, url: "https://www.ecb.europa.eu/rss/statpress.html", solo_titular: true, oficial: true}
+- {id: comision, medio: Comisión Europea, region: europa, idioma: en, uso: abierta, licencia: CC BY 4.0, url: "https://ec.europa.eu/commission/presscorner/api/rss?language=en", oficial: true}
+- {id: parlamento, medio: Parlamento Europeo, region: europa, idioma: en, uso: privada, licencia: Citando la fuente, url: "https://www.europarl.europa.eu/rss/committee/econ/en.xml", oficial: true}
+- {id: ine, medio: INE, region: europa, idioma: es, uso: abierta, licencia: CC BY 4.0, url: "https://www.ine.es/dyngs/Prensa/es/rssNovedades.xml", oficial: true, nota: "Elaboración propia con datos extraídos del sitio web del INE"}
+- {id: bde, medio: Banco de España, region: europa, idioma: es, uso: privada, licencia: Citando la fuente, url: "https://www.bde.es/wbe/es/inicio/rss/rss-noticias/", oficial: true}
+- {id: lse-negocios, medio: LSE Business Review, region: europa, idioma: en, uso: abierta, licencia: CC BY 4.0, url: "https://blogs.lse.ac.uk/businessreview/feed/"}
+- {id: lse-europa, medio: LSE European Politics, region: europa, idioma: en, uso: abierta, licencia: CC BY 4.0, url: "https://blogs.lse.ac.uk/europpblog/feed/"}
+- {id: lse-politica, medio: LSE British Politics, region: europa, idioma: en, uso: abierta, licencia: CC BY 4.0, url: "https://blogs.lse.ac.uk/politicsandpolicy/feed/"}
+- {id: climatica, medio: Climática, region: europa, idioma: es, uso: abierta, licencia: CC BY-SA, url: "https://climatica.coop/feed/"}
+- {id: fed, medio: Reserva Federal, region: norteamerica, idioma: en, uso: abierta, licencia: Dominio público, url: "https://www.federalreserve.gov/feeds/press_all.xml", oficial: true}
+- {id: fed-discursos, medio: Reserva Federal, region: norteamerica, idioma: en, uso: abierta, licencia: Dominio público, url: "https://www.federalreserve.gov/feeds/speeches.xml", oficial: true}
+- {id: fed-notas, medio: Reserva Federal, region: norteamerica, idioma: en, uso: abierta, licencia: Dominio público, url: "https://www.federalreserve.gov/feeds/feds_notes.xml", oficial: true}
+- {id: statcan, medio: Statistics Canada, region: norteamerica, idioma: en, uso: abierta, licencia: Statistics Canada Open Licence, url: "https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom", oficial: true, nota: "Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product."}
+- {id: taxfoundation, medio: "Tax Foundation (centro favorable a bajar impuestos)", region: norteamerica, idioma: en, uso: abierta, licencia: CC BY-NC, url: "https://taxfoundation.org/feed/"}
+- {id: lse-eeuu, medio: LSE American Politics, region: norteamerica, idioma: en, uso: abierta, licencia: CC BY 4.0, url: "https://blogs.lse.ac.uk/usappblog/feed/"}
+- {id: agenciabrasil, medio: Agência Brasil, region: latinoamerica, idioma: pt, uso: privada, licencia: Citando la fuente, url: "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml", excluir_autor: "Reuters|Lusa|AFP|EFE|Xinhua|RTP", oficial: true}
+- {id: bcb, medio: Banco Central do Brasil, region: latinoamerica, idioma: pt, uso: privada, licencia: Citando la fuente, url: "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/notasImprensa", oficial: true}
+- {id: inegi, medio: INEGI, region: latinoamerica, idioma: es, uso: abierta, licencia: Términos de libre uso, url: "https://www.inegi.org.mx/rss/noticias/xmlfeeds?p=4,29", oficial: true}
+- {id: banxico, medio: Banxico, region: latinoamerica, idioma: es, uso: abierta, licencia: Citando la fuente, url: "https://www.banxico.org.mx/rsscb/rss?BMXC_canal=tasObj&BMXC_idioma=es", oficial: true}
+- {id: china-datos, medio: Oficina Nacional de Estadística de China, region: asia, idioma: zh, uso: privada, licencia: Citando la fuente, url: "https://www.stats.gov.cn/sj/zxfb/rss.xml", oficial: true}
+- {id: hongkong-datos, medio: Departamento de Estadística de Hong Kong, region: asia, idioma: en, uso: abierta, licencia: Citando la fuente, url: "https://www.censtatd.gov.hk/data/en/press_release/rss.xml", oficial: true}
+- {id: 360info, medio: 360info, region: asia, idioma: en, uso: abierta, licencia: CC BY 4.0, url: "https://360info.org/feed/"}
+- {id: lse-africa, medio: LSE Africa, region: africa, idioma: en, uso: abierta, licencia: CC BY 4.0, url: "https://blogs.lse.ac.uk/africaatlse/feed/"}
+- {id: bis, medio: BIS, region: global, idioma: en, uso: privada, licencia: Citando la fuente, url: "https://www.bis.org/doclist/all_pressrels.rss", oficial: true, nota: "Traducción no oficial"}
+- {id: globalvoices, medio: Global Voices, region: global, idioma: en, uso: abierta, licencia: CC BY 3.0, url: "https://globalvoices.org/-/topics/economics-business/feed/"}
+- {id: scidev, medio: SciDev.Net, region: global, idioma: en, uso: abierta, licencia: CC BY, url: "https://www.scidev.net/global/global_rss.xml"}

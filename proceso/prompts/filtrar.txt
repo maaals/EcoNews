@@ -1,0 +1,17 @@
+TAREA: elegir los titulares con interés económico y traducirlos.
+
+Recibes una lista numerada de titulares de prensa de todo el mundo. Devuelve SOLO los que merezcan 4 puntos o más; omite los demás.
+
+Puntos, de 0 a 10, según la importancia económica para un lector en España que quiere entender el mundo:
+- 9-10: mueve la economía mundial o la de un gran país (decisión de un gran banco central, crisis, aranceles de gran alcance, dato clave inesperado).
+- 7-8: muy importante para una región, un sector mundial o un país grande.
+- 5-6: relevante para un país, una empresa grande o una tendencia.
+- 4: interesante pero menor.
+- 0-3: no es economía, o es publicidad, consejo de inversión, precio o cotización rutinaria, sorteo, horóscopo, trámite, artículo de opinión sin noticia, guía práctica o suceso local.
+
+No puntúes más alto por ser de un país rico: una noticia grande para África o Latinoamérica también vale 7 u 8.
+
+Para cada elegido:
+- "n": su número.
+- "puntos": entero de 4 a 10.
+- "es": el titular traducido al español, fiel, sin añadir nada y sin el nombre del medio.

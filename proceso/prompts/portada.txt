@@ -1,0 +1,6 @@
+TAREA: escribir la portada de hoy a partir de las noticias ya redactadas.
+
+- "texto": un párrafo de 3 a 5 frases que cuente lo más importante del día y cómo se relaciona, para alguien que no sabe de economía y solo va a leer esto. Usa únicamente datos que estén en las noticias recibidas. No añadas cifras ni causas. Si dos noticias no están relacionadas, no inventes la relación.
+- "cinco_minutos": los identificadores de las noticias que debe leer quien solo tiene cinco minutos, tantos como indica "cuantas". Variados en temas y, si es posible, en regiones.
+
+Frases cortas y palabras corrientes. Nunca recomiendes comprar, vender ni invertir.

@@ -1,0 +1,93 @@
+name: Edición diaria
+
+on:
+  schedule:
+    # Minutos impares: a las horas en punto GitHub va más cargado y puede retrasarse.
+    - cron: "17 3 * * *"
+      timezone: "Europe/Madrid"
+    - cron: "47 4 * * *" # segundo intento; si la edición ya existe, no repite ni gasta
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "publicar = edición real (gasta crédito) · comprobar = sin IA, sin gasto y sin publicar"
+        type: choice
+        options: [comprobar, publicar]
+        default: comprobar
+      forzar:
+        description: "Repetir la edición aunque ya exista la de hoy"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["app/**", "herramientas/montar_web.py"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edicion
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    if: github.event_name == 'workflow_dispatch' && inputs.modo == 'comprobar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.14", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python -m proceso.edicion --prueba
+
+  edicion:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.modo == 'publicar')
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.14", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Preparar la rama de datos
+        run: bash herramientas/rama_datos.sh
+      - name: Generar la edición
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ECONEWS_FRASE: ${{ secrets.ECONEWS_FRASE }}
+          FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
+        run: python -m proceso.edicion --datos datos $FORZAR
+      - name: Guardar los datos cifrados
+        working-directory: datos
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="econews" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Edición $(TZ=Europe/Madrid date +%F)"
+          git push origin datos
+
+  desplegar:
+    needs: edicion
+    if: ${{ !cancelled() && (needs.edicion.result == 'success' || github.event_name == 'push') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Montar la web
+        run: |
+          bash herramientas/rama_datos.sh
+          python3 herramientas/montar_web.py datos web
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: web }
+      - id: pagina
+        uses: actions/deploy-pages@v5

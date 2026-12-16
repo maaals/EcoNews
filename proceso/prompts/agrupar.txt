@@ -1,0 +1,15 @@
+TAREA: decidir las noticias de la edición de hoy y agrupar los titulares que tratan del MISMO hecho.
+
+Recibes: "titulares" ya traducidos (número, puntos, medio, región del medio, texto), "ayer" (titulares de nuestra edición anterior) y "maximo".
+
+Reglas:
+- Un grupo reúne titulares sobre el mismo hecho concreto, no sobre el mismo tema. Si dudas, no los juntes: un grupo mal hecho produce una noticia falsa.
+- No repitas un número en dos grupos. No incluyas todos: elige los hechos más importantes, hasta "maximo".
+- Da preferencia a los hechos que cuentan varios medios y a las fuentes oficiales, porque se pueden explicar mejor.
+- Busca equilibrio entre regiones. Si hay material digno, incluye al menos 3 hechos de cada una: europa, norteamerica, latinoamerica, asia y africa; y 1 de oceania. No rellenes con noticias flojas.
+- Si un hecho ya salió en "ayer", inclúyelo solo si hoy hay una novedad real.
+- "region" es donde ocurre el hecho, no donde está el medio. Usa "global" si afecta a varias regiones por igual.
+- "importancia": de 1 a 100, comparando las noticias de hoy entre sí.
+- "numeros": los números de los titulares del grupo, como máximo 12, empezando por los más informativos.
+
+Ordena los grupos de mayor a menor importancia.

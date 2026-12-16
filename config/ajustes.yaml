@@ -1,0 +1,35 @@
+# Ajustes generales. Se pueden cambiar sin tocar el programa.
+zona_horaria: Europe/Madrid
+
+modelos:
+  filtrar: claude-haiku-5-5
+  redactar: claude-sonnet-5-5
+
+# Precio en dólares por millón de tokens (consultado el 15-12-2026).
+# Si Anthropic los cambia, hay que actualizarlos aquí para que el tope siga siendo fiable.
+precios:
+  claude-haiku-5-5: {entrada: 0.10, salida: 0.50}
+  claude-sonnet-5-5: {entrada: 2.00, salida: 10.00}
+  claude-sonnet-5: {entrada: 2.00, salida: 10.00}
+
+# El proceso deja de llamar a la IA antes de superar esta cantidad.
+tope_por_edicion_usd: 1.50
+
+recogida:
+  horas_gdelt: 26          # se solapa 2 horas con el día anterior; lo repetido se descarta
+  horas_feeds: 36
+  max_por_medio: 45        # para que ningún medio domine
+  max_total: 2600
+  min_archivos_gdelt: 0.6  # si se descarga menos del 60 %, se avisa en la edición
+  caracteres_entradilla: 500
+
+filtrado:
+  por_peticion: 80
+  puntos_minimos: 5
+  max_candidatas: 260
+
+edicion:
+  max_noticias: 32
+  min_noticias: 8          # con menos, no se publica y se conserva la anterior
+  cinco_minutos: 6
+  dias_visibles: 30

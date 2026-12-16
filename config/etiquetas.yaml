@@ -1,0 +1,32 @@
+# Vocabulario cerrado: la IA solo puede elegir etiquetas de estas listas.
+temas:
+  inflacion: Inflación y precios
+  tipos_de_interes: Tipos de interés
+  empleo: Empleo y salarios
+  crecimiento: Crecimiento económico
+  comercio: Comercio y aranceles
+  impuestos_y_gasto: Impuestos y gasto público
+  deuda: Deuda
+  mercados: Bolsa y mercados
+  divisas: Divisas
+  energia: Energía
+  materias_primas: Materias primas
+  vivienda: Vivienda
+  banca: Banca y finanzas
+  tecnologia: Tecnología
+  empresas: Empresas
+  industria: Industria y transporte
+  agricultura: Agricultura y alimentos
+  turismo: Turismo
+  criptoactivos: Criptoactivos
+  geopolitica: Geopolítica
+  regulacion: Leyes y regulación
+  clima: Clima
+regiones:
+  global: Mundo
+  europa: Europa
+  norteamerica: Norteamérica
+  latinoamerica: Latinoamérica
+  asia: Asia y Oriente Medio
+  africa: África
+  oceania: Oceanía

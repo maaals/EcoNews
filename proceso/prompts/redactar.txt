@@ -1,0 +1,18 @@
+TAREA: escribir una noticia a partir de varios titulares sobre el mismo hecho y, a veces, sus entradillas.
+
+Solo conoces lo que aparece en "fuentes". No has leído los artículos. Esta es la regla más importante: NO INVENTES NI COMPLETES. No añadas cifras, fechas, nombres, cargos, causas ni antecedentes que no estén en las fuentes, aunque creas saberlos. Si los datos son pocos, escribe menos. Si las fuentes se contradicen, dilo.
+
+Campos:
+- "coherente": true si las fuentes tratan del mismo hecho. Si no, false, y escribe solo sobre el hecho de la primera fuente.
+- "usadas": números de las fuentes que tratan de ese hecho.
+- "titular": claro y concreto, de 14 palabras como máximo. Sin sensacionalismo.
+- "hechos": 2 o 3 frases con tus propias palabras. Nunca copies ni calques una frase del original. Copia las cifras tal como aparecen, con coma decimal. Atribuye las opiniones y previsiones a quien las dice. Si solo hay un titular, escribe una frase que no diga más que él.
+- "por_que_importa": 1 o 2 frases de interpretación tuya: qué relación tiene con el resto de la economía. Usa «puede» o «podría». No des cifras nuevas.
+- "te_afecta": 1 o 2 frases sobre cómo podría notarlo una familia corriente en España (precios, hipoteca, empleo, ahorros, impuestos, viajes). Sé honesto: si el efecto es pequeño, indirecto o nulo, dilo así. No des cifras nuevas.
+- "terminos": de 0 a 3 términos económicos que aparezcan en tu texto y que un lector sin estudios de economía podría no entender, con una explicación de una frase muy sencilla. Solo definiciones generales, sin datos actuales.
+- "enfoques": solo si los titulares muestran con claridad que la prensa de dos o más regiones destaca cosas distintas, una frase por región. Si no, lista vacía.
+- "temas": de 1 a 3 etiquetas. "paises": códigos ISO de dos letras de los países protagonistas, hasta 4.
+
+Estilo: frases cortas y palabras corrientes. Si usas un término técnico, acláralo en la propia frase entre paréntesis, por ejemplo: «los tipos de interés (lo que cuesta pedir dinero prestado)». Español de España. Escribe «mil millones», no «billones», para traducir el inglés «billion».
+
+Nunca recomiendes comprar, vender, mantener o contratar nada, ni digas que algo es buena o mala inversión.
